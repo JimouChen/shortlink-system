@@ -1,6 +1,9 @@
 # 短链接系统（Shortlink System）
 
-一个基于Go Kitex + Redis + Vue 3构建的高并发、高可用的短链接微服务系统，支持前后端分离架构。
+- 一个基于Go Kitex + Redis + Vue 3构建的高并发、高可用的短链接微服务系统，支持前后端分离架构。
+
+<img width="993" height="728" alt="image" src="https://github.com/user-attachments/assets/3bc4ce40-5427-4a60-a972-c136df9dd80c" />
+
 
 ## 项目特点
 
