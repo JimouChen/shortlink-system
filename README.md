@@ -156,7 +156,7 @@ npm run build
 
 ## 系统架构
 
-![系统架构图](https://example.com/system-architecture.png)
+![系统架构图](system-architecture.svg)
 
 系统采用经典的前后端分离架构：
 - **用户层**：通过浏览器访问前端页面或直接请求短链接
