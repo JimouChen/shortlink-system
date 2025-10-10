@@ -43,6 +43,7 @@ axios.defaults.baseURL = 'http://localhost:8080'
     <!-- 底部信息 -->
     <footer class="app-footer">
       <p>© 2025 短链接系统 - 基于 Go Kitex + Redis + Vue 3 构建</p>
+      <p>@copyright Neaya</p>
     </footer>
   </div>
 </template>

@@ -8,27 +8,68 @@ import (
 	"log"
 	"math"
 	"math/rand"
+	"os"
+	"path/filepath"
 	"sync"
 	"time"
 
 	"github.com/go-redis/redis/v8"
+	"gopkg.in/yaml.v3"
 	"shortlink.backend/kitex_gen/shortlink"
 )
 
+// Redis键前缀
 const (
-	// Redis键前缀
 	shortToLongPrefix = "shortlink:short_to_long:"  // 短链接到长链接的映射
 	longToShortPrefix = "shortlink:long_to_short:"  // 长链接到短链接的映射
-
-	// 布隆过滤器键名
-	bloomFilterKey = "shortlink:bloom_filter"
-
-	// 短链接长度
-	shortCodeLength = 6
-
-	// URL过期时间（30天）
-	urlExpireTime = 30 * 24 * time.Hour
+	shortCodeLength   = 6                           // 短链接长度
+	urlExpireTime     = 30 * 24 * time.Hour         // URL过期时间（30天）
 )
+
+// 配置结构体
+type Config struct {
+	Redis struct {
+		Addr              string `yaml:"addr"`
+		Password          string `yaml:"password"`
+		DB                int    `yaml:"db"`
+		PoolSize          int    `yaml:"pool_size"`
+		MinIdleConns      int    `yaml:"min_idle_conns"`
+		MaxRetries        int    `yaml:"max_retries"`
+		DialTimeout       int    `yaml:"dial_timeout"`
+		ReadTimeout       int    `yaml:"read_timeout"`
+		WriteTimeout      int    `yaml:"write_timeout"`
+		IdleTimeout       int    `yaml:"idle_timeout"`
+	}
+	BloomFilter struct {
+		Key              string  `yaml:"key"`
+		Size             uint    `yaml:"size"`
+		FalsePositiveRate float64 `yaml:"false_positive_rate"`
+	}
+}
+
+// 加载配置函数
+func loadConfig() (*Config, error) {
+	// 获取配置文件路径
+	configPath, err := filepath.Abs("config/config.yaml")
+	if err != nil {
+		// 如果获取绝对路径失败，尝试使用相对路径
+		configPath = "config/config.yaml"
+	}
+
+	// 读取配置文件
+	file, err := os.ReadFile(configPath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read config file: %w", err)
+	}
+
+	// 解析YAML配置
+	var config Config
+	if err := yaml.Unmarshal(file, &config); err != nil {
+		return nil, fmt.Errorf("failed to parse config file: %w", err)
+	}
+
+	return &config, nil
+}
 
 // ShortlinkServiceImpl 是短链接服务的实现
 type ShortlinkServiceImpl struct {
@@ -47,30 +88,52 @@ var (
 // NewShortlinkServiceImpl 创建短链接服务实例
 func NewShortlinkServiceImpl(bloomFilterEnabled bool) *ShortlinkServiceImpl {
 	once.Do(func() {
+		// 加载配置文件
+		config, err := loadConfig()
+		if err != nil {
+			log.Printf("Warning: Failed to load config file, using default values: %v", err)
+			// 使用默认配置
+			config = &Config{}
+			config.Redis.Addr = "localhost:6379"
+			config.Redis.Password = ""
+			config.Redis.DB = 0
+			config.Redis.PoolSize = 100
+			config.Redis.MinIdleConns = 10
+			config.Redis.MaxRetries = 3
+			config.Redis.DialTimeout = 5
+			config.Redis.ReadTimeout = 3
+			config.Redis.WriteTimeout = 3
+			config.Redis.IdleTimeout = 300
+			config.BloomFilter.Key = "shortlink:bloom_filter"
+			config.BloomFilter.Size = 100000
+			config.BloomFilter.FalsePositiveRate = 0.05
+		}
+
+		// 创建Redis客户端
 		rdb := redis.NewClient(&redis.Options{
-			Addr:         "localhost:6379", // Redis服务器地址
-			Password:     "",               // 无密码
-			DB:           0,                // 默认数据库
-			PoolSize:     100,               // 连接池大小
-			MinIdleConns: 10,                // 最小空闲连接数
-			MaxRetries:   3,                 // 最大重试次数
-			DialTimeout:  5 * time.Second,   // 拨号超时时间
-			ReadTimeout:  3 * time.Second,   // 读取超时时间
-			WriteTimeout: 3 * time.Second,   // 写入超时时间
-			IdleTimeout:  5 * time.Minute,   // 空闲连接超时时间
+			Addr:         config.Redis.Addr,
+			Password:     config.Redis.Password,
+			DB:           config.Redis.DB,
+			PoolSize:     config.Redis.PoolSize,
+			MinIdleConns: config.Redis.MinIdleConns,
+			MaxRetries:   config.Redis.MaxRetries,
+			DialTimeout:  time.Duration(config.Redis.DialTimeout) * time.Second,
+			ReadTimeout:  time.Duration(config.Redis.ReadTimeout) * time.Second,
+			WriteTimeout: time.Duration(config.Redis.WriteTimeout) * time.Second,
+			IdleTimeout:  time.Duration(config.Redis.IdleTimeout) * time.Second,
 		})
 
 		serviceInstance = &ShortlinkServiceImpl{
 			redisClient:       rdb,
 			sf:                newSingleFlight(),
-			// 调整布隆过滤器参数，减少哈希操作数量，提高性能
-			bloomFilter:       NewBloomFilter(rdb, bloomFilterKey, 100000, 0.05),
+			// 从配置文件加载布隆过滤器参数
+			bloomFilter:       NewBloomFilter(rdb, config.BloomFilter.Key, config.BloomFilter.Size, config.BloomFilter.FalsePositiveRate),
 			bloomFilterEnabled: bloomFilterEnabled,
 		}
 
 		// 初始化测试
-		ctx := context.Background()
-		_, err := rdb.Ping(ctx).Result()
+		ctx := context.Background()		
+		_, err = rdb.Ping(ctx).Result()
 		if err != nil {
 			log.Printf("Warning: Redis connection failed, will retry on first request: %v", err)
 		}

@@ -1,0 +1,20 @@
+# 短链接系统配置文件
+
+# Redis配置
+redis:
+  addr: "localhost:6379"        # Redis服务器地址
+  password: ""                  # Redis密码，如果没有则为空
+  db: 0                         # Redis数据库编号
+  pool_size: 100                # Redis连接池大小
+  min_idle_conns: 10            # 最小空闲连接数
+  max_retries: 3                # 最大重试次数
+  dial_timeout: 5               # 拨号超时时间（秒）
+  read_timeout: 3               # 读取超时时间（秒）
+  write_timeout: 3              # 写入超时时间（秒）
+  idle_timeout: 300             # 空闲连接超时时间（秒）
+
+# 布隆过滤器配置
+bloom_filter:
+  key: "shortlink:bloom_filter"  # Redis中的布隆过滤器键名
+  size: 100000                  # 布隆过滤器大小
+  false_positive_rate: 0.05     # 误判率
