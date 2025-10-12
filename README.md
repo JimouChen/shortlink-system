@@ -158,7 +158,7 @@ npm run build
 
 ## 系统架构
 
-<img width="1189" height="796" alt="image" src="https://github.com/user-attachments/assets/059ba4fb-b514-4c88-965b-d3062cc13057" />
+<img width="1179" height="768" alt="image" src="https://github.com/user-attachments/assets/774d8d91-a4a6-442a-b6da-8802e1676a45" />
 
 
 系统采用经典的前后端分离架构：
