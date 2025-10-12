@@ -4,7 +4,6 @@
 
 <img width="993" height="728" alt="image" src="https://github.com/user-attachments/assets/3bc4ce40-5427-4a60-a972-c136df9dd80c" />
 
-
 ## 项目特点
 
 ### 后端特点
@@ -159,7 +158,8 @@ npm run build
 
 ## 系统架构
 
-![系统架构图](system-architecture.svg)
+<img width="1189" height="796" alt="image" src="https://github.com/user-attachments/assets/059ba4fb-b514-4c88-965b-d3062cc13057" />
+
 
 系统采用经典的前后端分离架构：
 - **用户层**：通过浏览器访问前端页面或直接请求短链接
