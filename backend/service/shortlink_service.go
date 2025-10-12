@@ -109,6 +109,12 @@ func NewShortlinkServiceImpl(bloomFilterEnabled bool) *ShortlinkServiceImpl {
 			config.BloomFilter.FalsePositiveRate = 0.05
 		}
 
+		// 优先使用环境变量中的Redis地址
+		if redisAddr := os.Getenv("REDIS_ADDR"); redisAddr != "" {
+			log.Printf("Using Redis address from environment variable: %s", redisAddr)
+			config.Redis.Addr = redisAddr
+		}
+
 		// 创建Redis客户端
 		rdb := redis.NewClient(&redis.Options{
 			Addr:         config.Redis.Addr,
@@ -325,8 +331,23 @@ type BloomFilter struct {
 
 // NewBloomFilter 创建布隆过滤器实例
 func NewBloomFilter(client *redis.Client, key string, size uint, falsePositiveRate float64) *BloomFilter {
+	// 参数验证和修正
+	if size <= 0 {
+		size = 100000 // 默认大小
+	}
+	if falsePositiveRate <= 0 || falsePositiveRate >= 1 {
+		falsePositiveRate = 0.05 // 默认误判率
+	}
+	
 	// 计算哈希函数数量
-	hashCount := uint(-math.Log(falsePositiveRate) * float64(size) / math.Ln2 / math.Ln2)
+	hashCount := uint(-math.Log(falsePositiveRate) * float64(size) / (math.Ln2 * math.Ln2))
+	
+	// 限制哈希函数数量上限，防止内存溢出
+	if hashCount > 100 {
+		hashCount = 100
+	} else if hashCount < 1 {
+		hashCount = 3 // 至少3个哈希函数
+	}
 
 	// 生成哈希种子
 	hashSeeds := make([]uint, hashCount)

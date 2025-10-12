@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="userGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="frontendGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="backendGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="redisGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="networkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a8edea;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:0.3" />
+    </linearGradient>
+    
+    <!-- 阴影滤镜 -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+    
+    <!-- 发光效果 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1200" height="800" fill="url(#networkGradient)"/>
+  
+  <!-- 标题 -->
+  <text x="600" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#2c3e50">
+    短链接系统架构图 (Shortlink System Architecture)
+  </text>
+  
+  <!-- 用户层 -->
+  <g id="user-layer">
+    <rect x="50" y="80" width="200" height="120" rx="15" fill="url(#userGradient)" filter="url(#shadow)"/>
+    <text x="150" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      用户层 (User Layer)
+    </text>
+    <text x="150" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Web浏览器
+    </text>
+    <text x="150" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      移动端/桌面端
+    </text>
+    <text x="150" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      直接API调用
+    </text>
+  </g>
+  
+  <!-- 负载均衡器 -->
+  <g id="load-balancer">
+    <rect x="300" y="100" width="120" height="80" rx="10" fill="#ff6b6b" filter="url(#shadow)"/>
+    <text x="360" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">
+      Nginx
+    </text>
+    <text x="360" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+      负载均衡
+    </text>
+    <text x="360" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">
+      反向代理
+    </text>
+  </g>
+  
+  <!-- 前端层 -->
+  <g id="frontend-layer">
+    <rect x="480" y="80" width="200" height="120" rx="15" fill="url(#frontendGradient)" filter="url(#shadow)"/>
+    <text x="580" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      前端层 (Frontend Layer)
+    </text>
+    <text x="580" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Vue 3 + Vite
+    </text>
+    <text x="580" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      响应式UI设计
+    </text>
+    <text x="580" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Axios HTTP客户端
+    </text>
+  </g>
+  
+  <!-- 后端层 -->
+  <g id="backend-layer">
+    <rect x="720" y="80" width="200" height="120" rx="15" fill="url(#backendGradient)" filter="url(#shadow)"/>
+    <text x="820" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      后端层 (Backend Layer)
+    </text>
+    <text x="820" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Go + Kitex微服务
+    </text>
+    <text x="820" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Thrift RPC协议
+    </text>
+    <text x="820" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      HTTP API服务
+    </text>
+  </g>
+  
+  <!-- 缓存层 -->
+  <g id="cache-layer">
+    <rect x="960" y="80" width="200" height="120" rx="15" fill="url(#redisGradient)" filter="url(#shadow)"/>
+    <text x="1060" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">
+      缓存层 (Cache Layer)
+    </text>
+    <text x="1060" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      Redis 7
+    </text>
+    <text x="1060" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      布隆过滤器
+    </text>
+    <text x="1060" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="white">
+      数据持久化
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <g id="connections">
+    <!-- 用户到负载均衡器 -->
+    <path d="M 250 140 Q 275 140 300 140" stroke="#34495e" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    
+    <!-- 负载均衡器到前端 -->
+    <path d="M 420 140 Q 450 140 480 140" stroke="#34495e" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    
+    <!-- 前端到后端 -->
+    <path d="M 680 140 Q 700 140 720 140" stroke="#34495e" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    
+    <!-- 后端到缓存 -->
+    <path d="M 920 140 Q 940 140 960 140" stroke="#34495e" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    
+    <!-- 直接重定向路径 -->
+    <path d="M 360 180 Q 360 250 360 320" stroke="#e74c3c" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead-red)"/>
+    <text x="370" y="300" font-family="Arial, sans-serif" font-size="10" fill="#e74c3c">
+      重定向请求
+    </text>
+  </g>
+  
+  <!-- 箭头标记 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/>
+    </marker>
+  </defs>
+  
+  <!-- 核心功能模块 -->
+  <g id="core-modules">
+    <text x="50" y="280" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">
+      核心功能模块 (Core Modules)
+    </text>
+    
+    <!-- 生成短链接模块 -->
+    <g id="generate-module">
+      <rect x="50" y="300" width="250" height="100" rx="10" fill="#3498db" filter="url(#shadow)"/>
+      <text x="175" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+        生成短链接模块
+      </text>
+      <text x="175" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • MD5哈希算法生成6位短码
+      </text>
+      <text x="175" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 双向映射存储 (长↔短)
+      </text>
+      <text x="175" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 30天自动过期机制
+      </text>
+      <text x="175" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • Redis事务保证一致性
+      </text>
+    </g>
+    
+    <!-- 重定向模块 -->
+    <g id="redirect-module">
+      <rect x="350" y="300" width="250" height="100" rx="10" fill="#e67e22" filter="url(#shadow)"/>
+      <text x="475" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+        重定向模块
+      </text>
+      <text x="475" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 布隆过滤器快速判断存在性
+      </text>
+      <text x="475" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • SingleFlight防缓存击穿
+      </text>
+      <text x="475" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • HTTP 302重定向响应
+      </text>
+      <text x="475" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 并发请求合并优化
+      </text>
+    </g>
+    
+    <!-- 缓存优化模块 -->
+    <g id="cache-module">
+      <rect x="650" y="300" width="250" height="100" rx="10" fill="#9b59b6" filter="url(#shadow)"/>
+      <text x="775" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+        缓存优化模块
+      </text>
+      <text x="775" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 防缓存穿透策略
+      </text>
+      <text x="775" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 防缓存击穿机制
+      </text>
+      <text x="775" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • Redis连接池管理
+      </text>
+      <text x="775" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 限流保护机制
+      </text>
+    </g>
+    
+    <!-- 前端交互模块 -->
+    <g id="frontend-module">
+      <rect x="950" y="300" width="200" height="100" rx="10" fill="#1abc9c" filter="url(#shadow)"/>
+      <text x="1050" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">
+        前端交互模块
+      </text>
+      <text x="1050" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 实时表单验证
+      </text>
+      <text x="1050" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 一键复制功能
+      </text>
+      <text x="1050" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 响应式设计
+      </text>
+      <text x="1050" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white">
+        • 加载状态指示
+      </text>
+    </g>
+  </g>
+  
+  <!-- 技术栈详情 -->
+  <g id="tech-stack">
+    <text x="50" y="460" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">
+      技术栈详情 (Technology Stack)
+    </text>
+    
+    <!-- 后端技术栈 -->
+    <g id="backend-tech">
+      <rect x="50" y="480" width="300" height="120" rx="10" fill="#ecf0f1" filter="url(#shadow)"/>
+      <text x="200" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2c3e50">
+        后端技术栈
+      </text>
+      <text x="200" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Go 1.18+ (高性能并发)
+      </text>
+      <text x="200" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Kitex (字节跳动微服务框架)
+      </text>
+      <text x="200" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Thrift (RPC接口定义)
+      </text>
+      <text x="200" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • go-redis (Redis客户端)
+      </text>
+      <text x="200" y="585" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • redis_rate (限流组件)
+      </text>
+    </g>
+    
+    <!-- 前端技术栈 -->
+    <g id="frontend-tech">
+      <rect x="400" y="480" width="300" height="120" rx="10" fill="#ecf0f1" filter="url(#shadow)"/>
+      <text x="550" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2c3e50">
+        前端技术栈
+      </text>
+      <text x="550" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Vue 3 (渐进式框架)
+      </text>
+      <text x="550" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Vite (现代构建工具)
+      </text>
+      <text x="550" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Axios (HTTP客户端)
+      </text>
+      <text x="550" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • CSS3 (现代化样式)
+      </text>
+      <text x="550" y="585" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • 响应式设计
+      </text>
+    </g>
+    
+    <!-- 基础设施 -->
+    <g id="infrastructure">
+      <rect x="750" y="480" width="300" height="120" rx="10" fill="#ecf0f1" filter="url(#shadow)"/>
+      <text x="900" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2c3e50">
+        基础设施
+      </text>
+      <text x="900" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Redis 7 (缓存数据库)
+      </text>
+      <text x="900" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Docker (容器化部署)
+      </text>
+      <text x="900" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Docker Compose (编排)
+      </text>
+      <text x="900" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • Nginx (反向代理)
+      </text>
+      <text x="900" y="585" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#34495e">
+        • 布隆过滤器 (防穿透)
+      </text>
+    </g>
+  </g>
+  
+  <!-- 数据流说明 -->
+  <g id="data-flow">
+    <text x="50" y="660" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2c3e50">
+      数据流说明 (Data Flow)
+    </text>
+    
+    <rect x="50" y="680" width="1100" height="80" rx="10" fill="#f8f9fa" filter="url(#shadow)"/>
+    
+    <text x="600" y="705" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">
+      1. 生成流程: 用户输入长URL → 前端验证 → 后端API → MD5生成短码 → Redis存储 → 返回短链接
+    </text>
+    <text x="600" y="725" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">
+      2. 重定向流程: 访问短链接 → 布隆过滤器检查 → SingleFlight合并 → Redis查询 → HTTP 302重定向
+    </text>
+    <text x="600" y="745" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">
+      3. 优化策略: 防缓存穿透(布隆过滤器) + 防缓存击穿(SingleFlight) + 限流保护 + 连接池管理
+    </text>
+  </g>
+  
+  <!-- 性能指标 -->
+  <g id="performance-metrics">
+    <text x="50" y="800" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#27ae60">
+      🚀 性能特点: 高并发支持 | 毫秒级响应 | 99.9%可用性 | 自动扩容 | 优雅降级
+    </text>
+  </g>
+</svg>
